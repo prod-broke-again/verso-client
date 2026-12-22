@@ -1,66 +1,81 @@
-# Verso — AI coding workspace
+<p align="center">
+  <a href="https://versocode.tech">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
+      <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.png">
+      <img alt="Verso Code" src="assets/logo-light.png" height="50">
+    </picture>
+  </a>
+</p>
 
-<div align="right"><a href="README.md">🇷🇺 Русский</a> · <strong>🇬🇧 English</strong></div>
+<p align="center">
+  <strong>Local-first AI agent harness on your hardware — desktop workspace, terminal TUI, browser bridge, and biometric Android remote control.</strong>
+</p>
 
-Verso lets you use an AI agent in your own project. The agent works with files and commands on your computer, while you can follow its actions and review the result. You can also monitor and control a Work session from an Android phone.
+<p align="center">
+  <a href="https://github.com/prod-broke-again/verso-client/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/prod-broke-again/verso-client?style=flat-square&label=release&color=6FE3B4&labelColor=121418"></a>
+  <img alt="Platforms" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Android-1E232A?style=flat-square&labelColor=121418">
+  <img alt="Architecture" src="https://img.shields.io/badge/architecture-Local--First%20%C2%B7%20BYOK%20%C2%B7%20Rust-1E232A?style=flat-square&labelColor=121418">
+  <a href="https://versocode.tech"><img alt="Website" src="https://img.shields.io/badge/live%20preview-versocode.tech-6FE3B4?style=flat-square&labelColor=121418"></a>
+</p>
 
-**Download the latest release:** [Verso releases](https://github.com/prod-broke-again/verso-client/releases)
+<p align="center">
+  <a href="README.md">Русский</a> &nbsp;·&nbsp;
+  <strong>English</strong> &nbsp;·&nbsp;
+  <a href="https://github.com/prod-broke-again/verso-client/releases/latest">Download</a> &nbsp;·&nbsp;
+  <a href="#guides">Guides</a> &nbsp;·&nbsp;
+  <a href="https://versocode.tech">Interactive Preview</a>
+</p>
 
-**Closed source:** this repository publishes ready-to-install builds and release notes, not the source code.
+---
 
-## What is Verso?
+**Verso** unites a desktop workspace, a terminal client (`verso` TUI / CLI), a browser automation bridge, and an Android companion app on top of a single Rust core. Bring your own provider API keys (BYOK): model requests go directly from your device to the provider, the agent works in your local repository behind automatic checkpoints and approval guardrails, and you can follow live runs or sign sensitive command approvals with biometrics from your phone.
 
-Verso is a desktop app with AI chat and a coding agent. It connects to an AI provider you choose and gives the agent tools to work with your project. Model requests go directly to the provider; Verso does not sell model access or run models on its own server.
+> [!NOTE]
+> This repository publishes prebuilt installers, user guides, and release notes (source code is closed). Explore an interactive UI preview at **[versocode.tech](https://versocode.tech)**.
 
-In a regular chat, the agent answers questions. In a Work session, it can inspect a repository, edit files, and run commands. You can follow its work and review changes before keeping them in your project.
+---
 
-## What the app can do
+## Download
 
-- **Three chat modes.** Standalone Chat for a regular conversation; Project Chat with the context of a selected project; and Work Session, where an agent works with a local repository on your computer.
-- **Project workspaces.** Projects can include multiple folders, a file tree, project context and memory, and references to files or line ranges.
-- **Agent tools.** In a Work session, the agent can read and edit files, search the project, run shell commands, and use Git. Tool activity and command output appear in the chat.
-- **Review and control.** Verso shows diffs, creates checkpoints, and lets you roll changes back. Approval modes include Ask, AutoRead, and AllowAll: Ask requests approval for actions that require it; AutoRead automatically permits only safe read-only shell commands within the project; AllowAll skips most prompts. Protected paths still require approval, while hard-denied actions remain blocked.
-- **Extensions.** Desktop agent sessions support MCP servers, Hooks, Skills, Plan Mode, and subagents: the read-only explore agent and a coder that works in a separate Git worktree.
-- **Attachments and voice.** Chats accept images and PDF files. Voice input is available through a supported STT provider on desktop and the system speech recognizer on Android.
-- **Android companion.** Pair a phone with a desktop Work session to see its status and live output, queue prompts, stop a run, and approve a command using an Android Keystore key protected by biometrics. The phone can receive notifications when work finishes.
-
-## A typical workflow
-
-1. Choose a provider and configure the provider's model access. Model access and billing are handled by that provider.
-2. Start a chat or create a project. To work with local code, open a Work session on desktop and select the project folder.
-3. Describe the task. The agent inspects the project, uses its available tools, and shows its progress.
-4. Review the result, including file changes, diffs, and command output. Undo changes or continue the conversation if needed.
-5. Pair your phone if you want to monitor the Work session remotely.
-
-## Where work runs and how data is handled
-
-- The desktop app stores chats and project data locally. A Verso account is not required for ordinary local use.
-- Requests to your selected language model go directly from your device to the provider. Verso does not proxy model requests.
-- AI provider requests require internet access and configured access to the provider's model. Local data storage does not mean that AI generation works offline.
-- Signing in enables sync and remote control. Remote use requires a paired phone and an online desktop host with an active Work session. When sync is enabled, chat text, diffs, commands, and terminal output are sent through the Verso server and stored there.
-- API keys stay on your device unless Vault sync is enabled. With Vault sync enabled, the server stores encrypted key data. End-to-end encryption applies to the Vault, not to chats, diffs, or command output.
-- Command approvals are guardrails, not an operating-system sandbox. Commands run on the desktop host with that user's permissions.
-
-## Downloads and availability
+Grab the latest installers from **[Releases](https://github.com/prod-broke-again/verso-client/releases/latest)**:
 
 | Platform | Package | Notes |
 | :--- | :--- | :--- |
-| Windows x64 | <code>Verso_&lt;version&gt;_x64-setup.exe</code> | The installer is not signed with a Microsoft certificate; SmartScreen may show a warning. |
-| macOS Apple Silicon | <code>Verso_&lt;version&gt;_aarch64.dmg</code> | Ad-hoc signed and not notarized. No Intel Mac build is published. |
-| Android ARM64 | <code>Verso_&lt;version&gt;_aarch64.apk</code> | The APK is distributed outside Google Play. |
-| Linux desktop | — | No prebuilt desktop app is currently published. |
-| iOS | — | No public build is currently available. |
+| **Windows x64** | `Verso_<version>_x64-setup.exe` | Desktop app + auto-updater. Unsigned (SmartScreen: *More info → Run anyway*). |
+| **macOS Apple Silicon** | `Verso_<version>_aarch64.dmg` | M1–M4 Macs (`arm64`), ad-hoc signed and not notarized (no Intel Mac build). |
+| **Android ARM64** | `Verso_<version>_aarch64.apk` | Remote companion & standalone chat client (Android 7.0+, outside Google Play). |
+| **Verso CLI / TUI** | `verso-cli-<version>-windows-x64.zip` | Standalone terminal TUI and headless CLI for Windows x64. |
+| **Linux / iOS** | — | Public builds for Linux and iOS are not published yet. |
 
-Some releases may also include standalone CLI archives for Windows and Linux.
+---
 
-### Installation
+## What's Inside the Harness
 
-- **Windows:** download and run the installer. It is not signed with a Microsoft certificate, so SmartScreen may warn about the publisher.
-- **macOS:** download the DMG for Apple Silicon. Gatekeeper may warn because the app is ad-hoc signed and not notarized.
-- **Android:** install the ARM64 APK. You may need to allow installation from the browser or file manager you used to download it.
+- **Desktop Workspace (Windows & macOS):** `Chat`, `Work`, and strict `Plan Mode` (locks out mutating tools until you approve a Markdown plan), multi-folder projects, one-click **backgrounding** for long builds/tests without blocking chat, and **shadow checkpoints** for instant file rollback (`/undo`) without polluting your `.git`.
+- **Parallel Subagents:** concurrent read-only `explore` scouts, context-inheriting `fork`, and isolated `coder` workers running in separate `git worktree` checkouts — the harness cross-checks the coder's report against the actual `git diff` and never auto-merges blindly.
+- **Android Remote with Hardware Signatures (P-256 Keystore):** follow live steps and diffs from your PC without VPNs, queue prompts, steer background subagents, and sign sensitive command approvals with biometrics using a hardware-backed Android Keystore key verified directly by your host PC.
+- **Built-in Browser & Chrome Extension:** compact AX accessibility snapshots instead of bloated raw HTML, live console/network logs, trusted-domain rules, and an automatic pause guard when you take manual control of the tab.
+- **Terminal TUI & CLI (`verso`):** shares the local SQLite session database with desktop, supports isolated side questions (`/btw`), diff reviews (`/review`), zero-token prompt diagnostics (`/doctor prompt-audit`), and scriptable `verso -p` (`stream-json`) runs.
+- **True BYOK & Extensibility:** native drivers for **OpenAI**, **Anthropic**, **Google Gemini**, **DeepSeek**, **OpenRouter**, and local **Ollama**; per-model reasoning effort levels; streaming voice dictation with LLM cleanup; **MCP**, **Hooks**, **Skills**, and `AGENTS.md` / `CLAUDE.md` project rules.
 
-Android is a companion for chats and remote Work sessions. Local repository tools and agent execution are available on the desktop host. Verso does not currently include a built-in task scheduler or a dedicated dashboard for agent diagnostics and performance comparisons.
+---
 
-## Source code
+## Privacy in Brief
 
-Verso is currently distributed as closed-source software. This repository hosts release binaries and version notes; the source code is not published here. No open-source release has been announced.
+- **Local-first:** no account needed for local use; SQLite data and keys stay on your device. Model requests go straight to your chosen provider — Verso's server never calls LLMs.
+- **Key Vault:** without Vault sync, keys never leave your device; with Vault sync enabled, the server stores only ciphertext (`Argon2id` + `XChaCha20-Poly1305`), unlockable only by your recovery phrase or an unlocked device.
+- **Cloud sync:** when enabled, chat text, diffs, commands, and terminal output pass through and are stored on the Verso server under TLS and disk encryption (**not** E2EE — only Vault keys are client-side encrypted).
+- **Command guardrails:** commands run with your OS user permissions without an OS sandbox; `Ask` / `AutoRead` / `AllowAll`, scoped allowlists, and protected paths (`.git/`, `.env*`, `.vscode/`, `AGENTS.md`, `.verso/`) act as guardrails.
+
+---
+
+## Guides
+
+1. **[Getting Started & Provider Keys](docs/en/getting-started.md)** — installation, SmartScreen/Gatekeeper notes, connecting providers, and voice setup.
+2. **[Desktop Harness, Checkpoints & Subagents](docs/en/harness-and-agents.md)** — Work vs. Plan Mode, background jobs, rollback, MCP, Hooks, and Skills.
+3. **[Android Remote & Browser Bridge](docs/en/android-and-browser.md)** — QR host pairing, P-256 Keystore biometric approvals, and the Chrome extension.
+4. **[Terminal TUI & CLI](docs/en/cli-and-tui.md)** — terminal slash commands and `verso -p` headless automation.
+5. **[Privacy & Security Model](docs/en/privacy-and-security.md)** — data flows, Key Vault cryptography, and protected-path rules.
+
+Bug reports & ideas — **[GitHub Issues](https://github.com/prod-broke-again/verso-client/issues)**. Device management — **[versocode.tech/account](https://versocode.tech/account)**.
