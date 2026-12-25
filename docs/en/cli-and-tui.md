@@ -1,32 +1,56 @@
-# CLI & TUI (`verso`)
+# Verso CLI & Interactive TUI
 
-The `verso` terminal client exposes the same agent core directly in your shell — either as an interactive full-screen TUI or in headless mode for scripts and CI.
+[← Back to Overview](../../README.en.md) · [Русская версия](../ru/cli-and-tui.md)
 
-## Interactive Mode (`verso tui`)
+The standalone `verso` binary shares the exact same Rust engine and local SQLite database as the desktop app: start a session in the GUI and resume it in your terminal (`verso --continue`), or vice versa.
 
-Run `verso tui` (or simply `verso` inside a project directory).
+---
 
-### Useful Slash Commands
+## 1. Interactive Terminal UI (`verso` / `verso tui`)
 
-| Command | Purpose |
-| :--- | :--- |
-| `/effort` | Quickly pick the reasoning effort level for the current model. |
-| `/subagents` | Inspect active and completed subagents (`explore` / `coder`). |
-| `/btw` | Ask a brief side question without polluting the main task context. |
-| `/review` | Review current repository changes. |
-| `/recap` | Local summary of the current session from history (0 LLM tokens). |
-| `/doctor prompt-audit` | Audit local instruction files and system rules (0 LLM tokens). |
-| `/undo` | Roll back to the previous checkpoint. |
+Extract `verso` from the release archive (`verso-cli-<version>-windows-x64.zip`) into a folder on your `PATH` and run it inside any project directory with no arguments to open the full-screen workspace:
 
-### Approvals & Navigation
+```bash
+cd /path/to/project
+verso
+```
 
-- Sensitive or protected actions open a compact approval card with quick keys: **`y`** (allow once), **`a`** (allow for session / allowlist), and **`n`** (deny).
-- Tool outputs and diffs collapse neatly so small terminals stay readable.
+### Key Slash Commands in TUI
+- `/model` and `/effort` — switch models and reasoning depth (`off`, `low`, `medium`, `high`, `xhigh`, `auto`) on the fly.
+- `/mode` — toggle between repository `work` mode and pure `chat`.
+- `/btw <question>` — ask a quick side question in an isolated overlay without adding clutter to your main session history.
+- `/review` — review uncommitted repository changes (also available directly from the shell via `verso review --uncommitted` or `verso review --base main`).
+- `/subagents` (or `/agents`) — inspect active subagents and send follow-up instructions.
+- `/sessions` and `/projects` — jump across saved sessions and projects.
+- `/recap` — instant local summary of the current session (0 tokens).
+- `/doctor prompt-audit` — zero-token breakdown of system prompt size, active rules, and tool schemas.
+- `/compact` — summarize and compact conversation context.
 
-## Headless Mode & Automation
+Respond to command approval cards in TUI with `y` (allow once), `a` (save to allowlist — disabled for high-risk actions), or `n` (deny).
 
-- **`verso -p "<task>"`** — run a single task without the interactive UI and exit with a status code.
-- **`verso -p "/recap"`** and **`verso -p "/doctor prompt-audit"`** — deterministic local commands (0 LLM tokens).
-- **`--output-format stream-json`** — streaming JSON events for orchestrators and scripts.
-- **`verso mcp`** — expose an MCP interface for external clients.
-- **`verso daemon`** — background host daemon for remote connections and task queues.
+---
+
+## 2. Headless Automation (`verso -p`)
+
+Use `-p` (`--print`) for scripts, CI pipelines, and multi-agent orchestration:
+
+```bash
+# Read-only codebase audit
+verso -p "Find N+1 query bottlenecks in the billing module" \
+  --permission-mode read-only \
+  --effort high
+
+# Scoped autonomous execution with streaming NDJSON events
+verso -p "Fix the failing auth test and verify the build" \
+  --permission-mode allowlist \
+  --output-format stream-json \
+  --output-last-message ./last-report.md
+```
+
+Useful headless flags:
+- `--permission-mode read-only | allowlist | ask` — non-interactive security policy;
+- `--output-format text | json | stream-json` — live structured events for reasoning, tool calls, subagent progress, and token usage;
+- `--output-schema <file.json>` — enforce a JSON Schema on the final response;
+- `--resume <session_id>` / `--continue` / `--ephemeral` — session lifecycle control;
+- `--max-turns <N>` and `--allowed-tools <list>` — bound execution depth and tool surface;
+- `verso mcp` — run Verso itself as an stdio MCP server for external tools.
